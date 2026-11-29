@@ -1,5 +1,8 @@
 package il.ac.tau.cs.software1.bigram;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Locale;
 
@@ -79,8 +82,34 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public String[] buildVocabularyIndex(String fileName) throws IOException { // Question 1
-        // TODO: implement
-        return null;
+        File f = new File(fileName);
+        BufferedReader bReader = new BufferedReader(new FileReader(f));  // The editor suggested Try - with -resources format : I kept it as I had written it but would love your input.
+        try {
+            String[] newVocab = new String[MAX_VOCABULARY_SIZE];
+            int totalWordsAdded = 0;
+            
+
+            String line;
+            while ((line = bReader.readLine()) != null) {
+                String[] tokens = line.trim().split("\\s+");
+
+                for (String token : tokens) {
+                    String normToken = normalizeWord(token);
+                    if (normToken != null&& totalWordsAdded<MAX_VOCABULARY_SIZE && findIndex(newVocab, normToken) == ELEMENT_NOT_FOUND ) {
+                        newVocab[totalWordsAdded] = normToken;
+                        totalWordsAdded += 1;
+                    }
+                }
+            }
+            String[] retArray = new String[totalWordsAdded];
+            for (int i = 0; i < totalWordsAdded; i++) {
+                retArray[i] = newVocab[i];
+            }
+
+            return retArray;
+        } finally {
+            bReader.close();
+        }
     }
 
     /*
@@ -88,8 +117,34 @@ public class BigramModel {
      * @post: mBigramCounts = prev(mBigramCounts)
      */
     public int[][] buildCountsArray(String fileName, String[] vocabulary) throws IOException { // Question 2
-        // TODO: implement
-        return null;
+        File f = new File(fileName);
+        BufferedReader bReader = new BufferedReader(new FileReader(f));
+        
+        try {
+            int[][] counts = new int[vocabulary.length][vocabulary.length];
+
+            String line;
+            while ((line = bReader.readLine()) != null) {
+                String[] tokens = line.trim().split("\\s+");
+
+                int prevTokenIdx = -1;
+
+                for (String token : tokens) {
+                    int currTokenIdx = findIndex(vocabulary, normalizeWord(token));
+
+                    if (prevTokenIdx != ELEMENT_NOT_FOUND && currTokenIdx != ELEMENT_NOT_FOUND) {
+                        counts[prevTokenIdx][currTokenIdx] += 1;
+                    }
+
+                    prevTokenIdx = currTokenIdx;
+                }
+            }
+
+            return counts;
+            
+        } finally {
+            bReader.close();
+        }
     }
 
     /*
