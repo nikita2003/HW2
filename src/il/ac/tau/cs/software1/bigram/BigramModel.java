@@ -193,7 +193,42 @@ public class BigramModel {
      * @pre: fileName is a legal file path
      */
     public void loadModel(String fileName) throws IOException { // Question 4
-        // TODO: implement
+        String[] newVoc;
+        int[][] newBigram;
+
+        File vocFile = new File(fileName + VOC_FILE_SUFFIX);
+        BufferedReader bReaderVoc = new BufferedReader(new FileReader(vocFile));
+        try {
+            newVoc = new String[Integer.parseInt(bReaderVoc.readLine().split(" ")[0])];
+
+            String vocLine;
+            while ((vocLine = bReaderVoc.readLine()) != null) {
+                String[] spltLine = vocLine.split(",", 2);
+
+                newVoc[Integer.parseInt(spltLine[0])] = spltLine[1];
+            }
+        } finally {
+            bReaderVoc.close();
+        }
+
+        File countsFile = new File(fileName + COUNTS_FILE_SUFFIX);
+        BufferedReader bReaderCounts = new BufferedReader(new FileReader(countsFile));
+        try {
+            newBigram = new int[newVoc.length][newVoc.length];
+
+            String countsLine;
+            while ((countsLine = bReaderCounts.readLine()) != null) {
+                String[] spltLine = countsLine.split(":");
+                String[] splitLineIdx = spltLine[0].split(",");
+
+                newBigram[Integer.parseInt(splitLineIdx[0])][Integer.parseInt(splitLineIdx[1])] = Integer.parseInt(spltLine[1]);
+            }
+        } finally {
+            bReaderCounts.close();
+        }
+
+        mVocabulary = newVoc;
+        mBigramCounts = newBigram;
     }
 
     /*
