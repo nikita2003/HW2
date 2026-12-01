@@ -2,7 +2,6 @@ package il.ac.tau.cs.software1.pacman;
 
 import il.ac.tau.cs.software1.components.ImageComponent;
 import il.ac.tau.cs.software1.core.*;
-import il.ac.tau.cs.software1.inventory.Collectible;
 import il.ac.tau.cs.software1.inventory.InventoryComponent;
 import il.ac.tau.cs.software1.math.Vector2;
 
@@ -49,10 +48,6 @@ public class PacmanPlayer extends PacmanGameObject {
 				inventoryComponent.getInventory().collect(bonus);
 				addScore(bonus.bonusScore);
 			}
-
-			
-			// Hint: every PacmanBonus is also a Collectible
-			Collectible collectible = (Collectible) other;
 		}
 	}
 	
